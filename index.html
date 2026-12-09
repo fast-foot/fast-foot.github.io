@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tous les QR codes · FOS Foot A2</title>
+<style>
+/* Palette du manuel FOS Foot A2. Mise en page : une colonne ; une ressource par adresse (#ancre), liste complète sans ancre. */
+:root{--ink:#10231A;--green:#0B5D3B;--lime:#C6F135;--paper:#F4F7EC;--card:#FFFFFF;--line:#DDE8D0;--muted:#5B6B61;--pink:#FFE3DA;--blue:#CDE8FF;color-scheme:light}
+:root[data-theme="dark"]{--ink:#EAF3E4;--green:#7FD6A4;--paper:#10231A;--card:#18321F;--line:#2A4A36;--muted:#A9BDB0;--pink:#4A2A22;--blue:#1E3C52;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#EAF3E4;--green:#7FD6A4;--paper:#10231A;--card:#18321F;--line:#2A4A36;--muted:#A9BDB0;--pink:#4A2A22;--blue:#1E3C52;color-scheme:dark}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.5}
+main{max-width:860px;margin:0 auto;padding:24px 16px 48px;display:flex;flex-direction:column;gap:18px}
+.tag{align-self:flex-start;background:var(--green);color:#fff;font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px}
+:root[data-theme="dark"] .tag{color:#10231A}
+h1{margin:0;font-size:clamp(26px,6vw,38px);line-height:1.1;text-wrap:balance}
+h2{margin:8px 0 0;font-size:18px;color:var(--green)}
+video{width:100%;aspect-ratio:16/9;background:#10231A;border-radius:18px;display:block}
+audio{width:100%}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.say{margin:0;font-size:17px}
+.speed{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+button,.back{font:inherit;font-weight:700;font-size:14px;border:2px solid var(--green);background:transparent;color:var(--green);border-radius:999px;padding:6px 14px;cursor:pointer;text-decoration:none}
+button[aria-pressed="true"]{background:var(--green);color:#fff}
+:root[data-theme="dark"] button[aria-pressed="true"]{color:#10231A}
+button:focus-visible,.back:focus-visible,a:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.list a{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--ink);text-decoration:none}
+.badge{flex:none;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--lime);color:#10231A}
+.badge.v{background:var(--blue);color:var(--ink)}
+.note{background:var(--lime);color:#10231A;border-radius:16px;padding:12px 16px;font-weight:700;font-size:15px;margin:0}
+.small{color:var(--muted);font-size:14px;margin:0}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+var R=[
+{id:"lex1",s:"Avant match · Leçons",t:"Les 10 mots",k:"a",f:"audio/lex1.mp3",d:"Écoute le mot, répète, puis écoute la définition."},
+{id:"lex2",s:"Avant match · Leçons",t:"Le terrain en 5 mots",k:"a",f:"audio/lex2.mp3",d:"Écoute le mot, répète, puis écoute la définition."},
+{id:"lex3",s:"Avant match · Leçons",t:"Que fait-on ?",k:"a",f:"audio/lex3.mp3",d:"Écoute l’action, répète, puis écoute l’explication."},
+{id:"lex4",s:"Avant match · Leçons",t:"Les règles en 4 mots",k:"a",f:"audio/lex4.mp3",d:"Écoute le mot, répète, puis écoute l’explication."},
+{id:"tuvous",s:"1re mi-temps",t:"Leçon · Tu ou vous ?",k:"a",f:"audio/tuvous.mp3",d:"Écoute la leçon, puis répète les trois exemples."},
+{id:"ex1",s:"1re mi-temps",t:"Exercice 1 · Écoute et répète",k:"a",f:"audio/ex1.mp3",d:"Écoute après avoir fini l’exercice et lu la correction. Répète après chaque phrase."},
+{id:"ex2",s:"1re mi-temps",t:"Exercice 2 · Clip authentique : Mbappé interviewe Griezmann",k:"l",u:"https://www.youtube.com/watch?v=JoVv6xxTDrs",q:"https://www.youtube.com/results?search_query=Mbapp%C3%A9+interviewe+Griezmann+massage+%C3%A9quipe+de+France",d:"Regarde le clip deux fois. Écoute le « tu » entre les deux joueurs. Puis réponds aux 5 questions du manuel. Source : FFF, coulisses de Clairefontaine, juin 2024."},
+{id:"cons",s:"Mi-temps",t:"Leçon · Comprendre une consigne",k:"a",f:"audio/cons.mp3",d:"Écoute le coach : une consigne, c’est une action, un lieu et un ordre. Puis répète les actions."},
+{id:"ex3",s:"Mi-temps",t:"Exercice 3 · Je comprends le coach",k:"a",f:"audio/ex3.mp3",d:"Écoute les 5 consignes du coach, deux fois chacune. Dans le manuel, choisis la bonne réponse : A, B ou C. Puis répète la consigne comme le coach."},
+{id:"ex4",s:"Mi-temps",t:"Exercice 4 · Je suis le coach !",k:"v",f:"video/ex4.mp4",p:"video/ex4.jpg",c:"video/ex4.vtt",d:"Regarde le match. À chaque pause, donne une consigne à un joueur (tu), puis à toute l’équipe (vous). Enregistre-toi."},
+{id:"ex4m",s:"Mi-temps",t:"Exercice 4 · Modèle",k:"a",f:"audio/ex4m.mp3",d:"Écoute ce modèle après ton enregistrement, puis refais avec tes mots."},
+{id:"ex5",s:"2e mi-temps",t:"Exercice 5 · Caméra sur un joueur : Cologne – Milan",k:"l",u:"https://www.youtube.com/watch?v=JstBbCPYs0E",q:"https://www.youtube.com/results?search_query=bodycam+Hübers+Köln+AC+Milan+2022",d:"Regarde le match du point de vue d’un joueur de Cologne. Arrête la vidéo trois fois et dis ce que tu fais. Source : 1. FC Köln – AC Milan, 16 juillet 2022."},
+{id:"ex5m",s:"2e mi-temps",t:"Exercice 5 · Modèle",k:"a",f:"audio/ex5m.mp3",d:"Écoute chaque phrase modèle, puis répète."},
+{id:"ex6",s:"2e mi-temps",t:"Exercice 6 · Les deux buts de Giroud (AC Milan)",k:"l",u:"https://www.youtube.com/watch?v=p8PM8kqMEmw",q:"https://www.youtube.com/results?search_query=Giroud+doubl%C3%A9+Cologne+Milan+16+juillet+2022",d:"Regarde les deux buts deux fois. Qui passe à qui ? Raconte les deux buts : d’abord, ensuite, enfin. Source : 1. FC Köln – AC Milan, 16 juillet 2022."},
+{id:"ex6m",s:"2e mi-temps",t:"Exercice 6 · Modèle",k:"a",f:"audio/ex6m.mp3",d:"Écoute l’exemple, répète-le phrase par phrase, puis raconte ta vidéo."},
+{id:"phrases",s:"Boîte à phrases",t:"Mes phrases pour le terrain",k:"a",f:"audio/phrases.mp3",d:"Écoute chaque phrase, puis répète à voix haute."}
+];
+var app=document.getElementById('app');
+function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstChild}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function one(r){
+  if(r.k==='l'){app.innerHTML='<span class="tag">'+esc(r.s)+'</span><h1>'+esc(r.t)+'</h1><div class="panel"><p class="say">'+esc(r.d)+'</p><p><a class="back" href="'+r.u+'" target="_blank" rel="noopener">Ouvrir le clip sur YouTube</a></p><p class="small">Le clip ne s’ouvre pas ? <a href="'+r.q+'" target="_blank" rel="noopener">Cherche-le sur YouTube</a>.</p></div><p class="small"><a class="back" href="#">Toutes les ressources</a></p>';document.title=r.t+' · FOS Foot A2';return}
+  var media=r.k==='v'
+   ?'<video id="m" controls playsinline preload="metadata" poster="'+r.p+'"><source src="'+r.f+'" type="video/mp4"><track kind="subtitles" src="'+r.c+'" srclang="fr" label="Français">Ton navigateur ne peut pas lire cette vidéo.</video>'
+   :'<audio id="m" controls preload="metadata" src="'+r.f+'">Ton navigateur ne peut pas lire cet audio.</audio>';
+  app.innerHTML='<span class="tag">'+esc(r.s)+'</span><h1>'+esc(r.t)+'</h1><div class="panel"><p class="say">'+esc(r.d)+'</p>'+media+
+   '<div class="speed"><span>Vitesse :</span><button type="button" data-v="0.75" aria-pressed="false">Lent</button><button type="button" data-v="1" aria-pressed="true">Normal</button></div></div>'+
+   '<p class="small"><a class="back" href="#">Toutes les ressources</a></p>';
+  var m=document.getElementById('m');
+  app.querySelectorAll('button[data-v]').forEach(function(b){b.onclick=function(){m.playbackRate=parseFloat(b.dataset.v);app.querySelectorAll('button[data-v]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})}});
+  document.title=r.t+' · FOS Foot A2';
+}
+function all(){
+  var h='<span class="tag">Manuel FOS Foot A2</span><h1>Tous les QR codes du manuel</h1><p class="note">Dans le manuel, chaque QR code ouvre directement la bonne ressource. Ici, tu les retrouves tous, dans l’ordre du manuel.</p>',last='';
+  R.forEach(function(r){ if(r.s!==last){h+=(last?'</ul>':'')+'<h2>'+esc(r.s)+'</h2><ul class="list">';last=r.s}
+    h+='<li><a href="#'+r.id+'"><span class="badge'+(r.k!=='a'?' v':'')+'">'+(r.k!=='a'?'Vidéo':'Audio')+'</span><span>'+esc(r.t)+'</span></a></li>'});
+  app.innerHTML=h+'</ul><p class="small">Les clips des exercices 2, 5 et 6 se trouvent sur YouTube : cette page t’y envoie.</p>';
+  document.title='Tous les QR codes · FOS Foot A2';
+}
+function route(){var id=(location.hash||'').replace('#','');var r=R.filter(function(x){return x.id===id})[0];if(r)one(r);else all();window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
