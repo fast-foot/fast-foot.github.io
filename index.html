@@ -38,22 +38,26 @@ button:focus-visible,.back:focus-visible,a:focus-visible{outline:3px solid var(-
 <main id="app"></main>
 <script>
 var R=[
-{id:"lex1",s:"Avant match · Leçons",t:"Les 10 mots",k:"a",f:"audio/lex1.mp3",d:"Écoute le mot, répète, puis écoute la définition."},
-{id:"lex2",s:"Avant match · Leçons",t:"Le terrain en 5 mots",k:"a",f:"audio/lex2.mp3",d:"Écoute le mot, répète, puis écoute la définition."},
-{id:"lex3",s:"Avant match · Leçons",t:"Que fait-on ?",k:"a",f:"audio/lex3.mp3",d:"Écoute l’action, répète, puis écoute l’explication."},
-{id:"lex4",s:"Avant match · Leçons",t:"Les règles en 4 mots",k:"a",f:"audio/lex4.mp3",d:"Écoute le mot, répète, puis écoute l’explication."},
-{id:"tuvous",s:"1re mi-temps",t:"Leçon · Tu ou vous ?",k:"a",f:"audio/tuvous.mp3",d:"Écoute la leçon, puis répète les trois exemples."},
-{id:"ex1",s:"1re mi-temps",t:"Exercice 1 · Écoute et répète",k:"a",f:"audio/ex1.mp3",d:"Écoute après avoir fini l’exercice et lu la correction. Répète après chaque phrase."},
-{id:"ex2",s:"1re mi-temps",t:"Exercice 2 · Clip authentique : Mbappé interviewe Griezmann",k:"l",u:"https://www.youtube.com/watch?v=JoVv6xxTDrs",q:"https://www.youtube.com/results?search_query=Mbapp%C3%A9+interviewe+Griezmann+massage+%C3%A9quipe+de+France",d:"Regarde le clip deux fois. Écoute le « tu » entre les deux joueurs. Puis réponds aux 5 questions du manuel. Source : FFF, coulisses de Clairefontaine, juin 2024."},
-{id:"cons",s:"Mi-temps",t:"Leçon · Comprendre une consigne",k:"a",f:"audio/cons.mp3",d:"Écoute le coach : une consigne, c’est une action, un lieu et un ordre. Puis répète les actions."},
-{id:"ex3",s:"Mi-temps",t:"Exercice 3 · Je comprends le coach",k:"a",f:"audio/ex3.mp3",d:"Écoute les 5 consignes du coach, deux fois chacune. Dans le manuel, choisis la bonne réponse : A, B ou C. Puis répète la consigne comme le coach."},
-{id:"ex4",s:"Mi-temps",t:"Exercice 4 · Je suis le coach !",k:"v",f:"video/ex4.mp4",p:"video/ex4.jpg",c:"video/ex4.vtt",d:"Regarde le match. À chaque pause, donne une consigne à un joueur (tu), puis à toute l’équipe (vous). Enregistre-toi."},
-{id:"ex4m",s:"Mi-temps",t:"Exercice 4 · Modèle",k:"a",f:"audio/ex4m.mp3",d:"Écoute ce modèle après ton enregistrement, puis refais avec tes mots."},
-{id:"ex5",s:"2e mi-temps",t:"Exercice 5 · Caméra sur un joueur : Cologne – Milan",k:"l",u:"https://www.youtube.com/watch?v=JstBbCPYs0E",q:"https://www.youtube.com/results?search_query=bodycam+Hübers+Köln+AC+Milan+2022",d:"Regarde le match du point de vue d’un joueur de Cologne. Arrête la vidéo trois fois et dis ce que tu fais. Source : 1. FC Köln – AC Milan, 16 juillet 2022."},
-{id:"ex5m",s:"2e mi-temps",t:"Exercice 5 · Modèle",k:"a",f:"audio/ex5m.mp3",d:"Écoute chaque phrase modèle, puis répète."},
-{id:"ex6",s:"2e mi-temps",t:"Exercice 6 · Les deux buts de Giroud (AC Milan)",k:"l",u:"https://www.youtube.com/watch?v=p8PM8kqMEmw",q:"https://www.youtube.com/results?search_query=Giroud+doubl%C3%A9+Cologne+Milan+16+juillet+2022",d:"Regarde les deux buts deux fois. Qui passe à qui ? Raconte les deux buts : d’abord, ensuite, enfin. Source : 1. FC Köln – AC Milan, 16 juillet 2022."},
-{id:"ex6m",s:"2e mi-temps",t:"Exercice 6 · Modèle",k:"a",f:"audio/ex6m.mp3",d:"Écoute l’exemple, répète-le phrase par phrase, puis raconte ta vidéo."},
-{id:"phrases",s:"Boîte à phrases",t:"Mes phrases pour le terrain",k:"a",f:"audio/phrases.mp3",d:"Écoute chaque phrase, puis répète à voix haute."}
+{id:"c1l1",s:"Chapitre 1 · Leçons",t:"1. Tu arrives au club",k:"a",f:"audio/c1-lecon1.mp3",d:"Écoute la leçon : se repérer dans l’espace et dans le temps."},
+{id:"c1l2",s:"Chapitre 1 · Leçons",t:"2. Tu racontes ton entraînement",k:"a",f:"audio/c1-lecon2.mp3",d:"Écoute la leçon : parler de ses actions."},
+{id:"c1l3",s:"Chapitre 1 · Leçons",t:"3. Ton planning d’entraînement",k:"a",f:"audio/c1-lecon3.mp3",d:"Écoute la leçon : lire et comprendre un planning."},
+{id:"c1ex1",s:"Chapitre 1 · Exercices",t:"2. Tu racontes ton entraînement · Exercice 1 : Les Bleus en action",k:"l",u:"https://youtu.be/VOq-7wSpW7Y",q:"https://www.youtube.com/results?search_query=VOq-7wSpW7Y",d:"Regarde la vidéo de l’entraînement, puis réponds aux 6 questions du carnet. Les questions te disent à quel moment regarder."},
+{id:"lex1",s:"Chapitre 3 · Avant match · Leçons",t:"Les 10 mots",k:"a",f:"audio/lex1.mp3",d:"Écoute le mot, répète, puis écoute la définition."},
+{id:"lex2",s:"Chapitre 3 · Avant match · Leçons",t:"Le terrain en 5 mots",k:"a",f:"audio/lex2.mp3",d:"Écoute le mot, répète, puis écoute la définition."},
+{id:"lex3",s:"Chapitre 3 · Avant match · Leçons",t:"Que fait-on ?",k:"a",f:"audio/lex3.mp3",d:"Écoute l’action, répète, puis écoute l’explication."},
+{id:"lex4",s:"Chapitre 3 · Avant match · Leçons",t:"Les règles en 4 mots",k:"a",f:"audio/lex4.mp3",d:"Écoute le mot, répète, puis écoute l’explication."},
+{id:"tuvous",s:"Chapitre 3 · 1re mi-temps",t:"Leçon · Tu ou vous ?",k:"a",f:"audio/tuvous.mp3",d:"Écoute la leçon, puis répète les trois exemples."},
+{id:"ex1",s:"Chapitre 3 · 1re mi-temps",t:"Exercice 1 · Écoute et répète",k:"a",f:"audio/ex1.mp3",d:"Écoute après avoir fini l’exercice et lu la correction. Répète après chaque phrase."},
+{id:"ex2",s:"Chapitre 3 · 1re mi-temps",t:"Exercice 2 · Clip authentique : Mbappé interviewe Griezmann",k:"l",u:"https://www.youtube.com/watch?v=JoVv6xxTDrs",q:"https://www.youtube.com/results?search_query=Mbapp%C3%A9+interviewe+Griezmann+massage+%C3%A9quipe+de+France",d:"Regarde le clip deux fois. Écoute le « tu » entre les deux joueurs. Puis réponds aux 5 questions du manuel. Source : FFF, coulisses de Clairefontaine, juin 2024."},
+{id:"cons",s:"Chapitre 3 · Mi-temps",t:"Leçon · Comprendre une consigne",k:"a",f:"audio/cons.mp3",d:"Écoute le coach : une consigne, c’est une action, un lieu et un ordre. Puis répète les actions."},
+{id:"ex3",s:"Chapitre 3 · Mi-temps",t:"Exercice 3 · Je comprends le coach",k:"a",f:"audio/ex3.mp3",d:"Écoute les 5 consignes du coach, deux fois chacune. Dans le manuel, choisis la bonne réponse : A, B ou C. Puis répète la consigne comme le coach."},
+{id:"ex4",s:"Chapitre 3 · Mi-temps",t:"Exercice 4 · Je suis le coach !",k:"v",f:"video/ex4.mp4",p:"video/ex4.jpg",c:"video/ex4.vtt",d:"Regarde le match. À chaque pause, donne une consigne à un joueur (tu), puis à toute l’équipe (vous). Enregistre-toi."},
+{id:"ex4m",s:"Chapitre 3 · Mi-temps",t:"Exercice 4 · Modèle",k:"a",f:"audio/ex4m.mp3",d:"Écoute ce modèle après ton enregistrement, puis refais avec tes mots."},
+{id:"ex5",s:"Chapitre 3 · 2e mi-temps",t:"Exercice 5 · Caméra sur un joueur : Cologne – Milan",k:"l",u:"https://www.youtube.com/watch?v=JstBbCPYs0E",q:"https://www.youtube.com/results?search_query=bodycam+Hübers+Köln+AC+Milan+2022",d:"Regarde le match du point de vue d’un joueur de Cologne. Arrête la vidéo trois fois et dis ce que tu fais. Source : 1. FC Köln – AC Milan, 16 juillet 2022."},
+{id:"ex5m",s:"Chapitre 3 · 2e mi-temps",t:"Exercice 5 · Modèle",k:"a",f:"audio/ex5m.mp3",d:"Écoute chaque phrase modèle, puis répète."},
+{id:"ex6",s:"Chapitre 3 · 2e mi-temps",t:"Exercice 6 · Les deux buts de Giroud (AC Milan)",k:"l",u:"https://www.youtube.com/watch?v=p8PM8kqMEmw",q:"https://www.youtube.com/results?search_query=Giroud+doubl%C3%A9+Cologne+Milan+16+juillet+2022",d:"Regarde les deux buts deux fois. Qui passe à qui ? Raconte les deux buts : d’abord, ensuite, enfin. Source : 1. FC Köln – AC Milan, 16 juillet 2022."},
+{id:"ex6m",s:"Chapitre 3 · 2e mi-temps",t:"Exercice 6 · Modèle",k:"a",f:"audio/ex6m.mp3",d:"Écoute l’exemple, répète-le phrase par phrase, puis raconte ta vidéo."},
+{id:"phrases",s:"Chapitre 3 · Boîte à phrases",t:"Mes phrases pour le terrain",k:"a",f:"audio/phrases.mp3",d:"Écoute chaque phrase, puis répète à voix haute."}
 ];
 var app=document.getElementById('app');
 function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstChild}
@@ -74,7 +78,7 @@ function all(){
   var h='<span class="tag">Manuel FOS Foot A2</span><h1>Tous les QR codes du manuel</h1><p class="note">Dans le manuel, chaque QR code ouvre directement la bonne ressource. Ici, tu les retrouves tous, dans l’ordre du manuel.</p>',last='';
   R.forEach(function(r){ if(r.s!==last){h+=(last?'</ul>':'')+'<h2>'+esc(r.s)+'</h2><ul class="list">';last=r.s}
     h+='<li><a href="#'+r.id+'"><span class="badge'+(r.k!=='a'?' v':'')+'">'+(r.k!=='a'?'Vidéo':'Audio')+'</span><span>'+esc(r.t)+'</span></a></li>'});
-  app.innerHTML=h+'</ul><p class="small">Les clips des exercices 2, 5 et 6 se trouvent sur YouTube : cette page t’y envoie.</p>';
+  app.innerHTML=h+'</ul><p class="small">Les clips de l’exercice 1 (chapitre 1) et des exercices 2, 5 et 6 (chapitre 3) se trouvent sur YouTube : cette page t’y envoie.</p>';
   document.title='Tous les QR codes · FOS Foot A2';
 }
 function route(){var id=(location.hash||'').replace('#','');var r=R.filter(function(x){return x.id===id})[0];if(r)one(r);else all();window.scrollTo(0,0)}
